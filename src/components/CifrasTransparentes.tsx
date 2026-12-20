@@ -1,0 +1,131 @@
+"use client";
+
+import { useState } from "react";
+import { FotoModal } from "@/components/FotoModal";
+import { formatoCop, formatoFechaCorta } from "@/lib/formato";
+import type { Gasto, ResumenCifras } from "@/lib/types";
+
+type CifrasTransparentesProps = {
+  cifras: ResumenCifras;
+  gastos: Gasto[];
+};
+
+export function CifrasTransparentes({
+  cifras,
+  gastos,
+}: CifrasTransparentesProps) {
+  const [abierto, setAbierto] = useState(false);
+  const [factura, setFactura] = useState<{ src: string; alt: string } | null>(
+    null,
+  );
+
+  return (
+    <section className="aparecer px-5 py-8 sm:px-8" aria-labelledby="cifras-titulo">
+      <div className="mx-auto max-w-3xl">
+        <h2
+          id="cifras-titulo"
+          className="text-center font-display text-2xl font-bold text-tinta sm:text-3xl"
+        >
+          Cada peso
+        </h2>
+        <p className="mt-2 text-center text-sm text-tinta-suave">
+          Entra, sale y se puede ver.
+        </p>
+
+        <div className="tarjeta mt-6 px-5 py-8 text-center sm:px-8">
+          <p className="text-sm tracking-wide text-tinta-suave uppercase">
+            Total recolectado
+          </p>
+          <p className="mt-2 font-display text-4xl font-extrabold text-tinta sm:text-6xl">
+            {formatoCop(cifras.total_recolectado)}
+          </p>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              aria-expanded={abierto}
+              onClick={() => setAbierto((valor) => !valor)}
+              className="rounded-[1.4rem] bg-terracota-suave/25 px-4 py-5 text-left transition duration-300 hover:bg-terracota-suave/40"
+            >
+              <span className="block text-xs tracking-wide text-tinta-suave uppercase">
+                Gastado
+              </span>
+              <span className="mt-1 block font-display text-2xl font-bold text-tinta sm:text-3xl">
+                {formatoCop(cifras.total_gastado)}
+              </span>
+              <span className="mt-2 block text-sm text-terracota">
+                {abierto ? "Ocultar compras" : "Ver compras"}
+              </span>
+            </button>
+
+            <div className="rounded-[1.4rem] bg-salvia-suave/30 px-4 py-5 text-left">
+              <p className="text-xs tracking-wide text-tinta-suave uppercase">
+                Disponible
+              </p>
+              <p className="mt-1 font-display text-2xl font-bold text-tinta sm:text-3xl">
+                {formatoCop(cifras.disponible)}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className={`grid transition-[grid-template-rows] duration-500 ease-out ${
+            abierto ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <ul className="mt-4 space-y-3">
+              {gastos.map((gasto) => (
+                <li key={gasto.id} className="tarjeta flex items-center gap-3 p-4">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-tinta-suave">
+                      {formatoFechaCorta(gasto.fecha)}
+                    </p>
+                    <p className="mt-1 font-display text-base font-bold text-tinta">
+                      {gasto.que_se_compro}
+                    </p>
+                    <p className="mt-1 text-sm text-salvia">
+                      {gasto.negocio_pereira}
+                    </p>
+                    <p className="mt-2 font-display text-lg font-bold text-tinta">
+                      {formatoCop(gasto.valor)}
+                    </p>
+                  </div>
+                  {gasto.factura_url ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFactura({
+                          src: gasto.factura_url!,
+                          alt: `Factura de ${gasto.que_se_compro}`,
+                        })
+                      }
+                      className="shrink-0 overflow-hidden rounded-2xl border border-papel-hondo"
+                      aria-label={`Ver factura de ${gasto.que_se_compro}`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={gasto.factura_url}
+                        alt=""
+                        className="h-20 w-16 object-cover"
+                      />
+                    </button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {factura ? (
+        <FotoModal
+          src={factura.src}
+          alt={factura.alt}
+          onClose={() => setFactura(null)}
+        />
+      ) : null}
+    </section>
+  );
+}

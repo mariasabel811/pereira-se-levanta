@@ -1,0 +1,31 @@
+import { AntesDespues } from "@/components/AntesDespues";
+import { BarraDelSueno } from "@/components/BarraDelSueno";
+import { CifrasTransparentes } from "@/components/CifrasTransparentes";
+import { ComoAportar } from "@/components/ComoAportar";
+import { FraseDelDia } from "@/components/FraseDelDia";
+import { NegociosPereira } from "@/components/NegociosPereira";
+import { Patrocinadores } from "@/components/Patrocinadores";
+import { PieDePagina } from "@/components/PieDePagina";
+import { cargarDatos, elegirFraseDelDia } from "@/lib/datos";
+
+export const revalidate = 60;
+
+export default async function Home() {
+  const datos = await cargarDatos();
+  const frase = elegirFraseDelDia(datos.frases);
+
+  return (
+    <div className="relative z-10">
+      <FraseDelDia texto={frase} />
+      <main>
+        <BarraDelSueno etapas={datos.etapas} />
+        <CifrasTransparentes cifras={datos.cifras} gastos={datos.gastos} />
+        <AntesDespues items={datos.antesDespues} />
+        <NegociosPereira cantidad={datos.cifras.negocios_beneficiados} />
+        <ComoAportar />
+        <Patrocinadores items={datos.patrocinadores} />
+      </main>
+      <PieDePagina />
+    </div>
+  );
+}

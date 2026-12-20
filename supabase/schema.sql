@@ -1,0 +1,158 @@
+-- 1. FRASES MOTIVACIONALES DEL DÍA
+create table if not exists public.frases_diarias (
+  id uuid default gen_random_uuid() primary key,
+  texto text not null,
+  activa boolean default true,
+  orden integer not null default 0,
+  created_at timestamptz default now()
+);
+
+-- 2. ETAPAS DEL SUEÑO (Barra de progreso por hitos)
+create table if not exists public.etapas_sueno (
+  id uuid default gen_random_uuid() primary key,
+  orden integer not null,
+  titulo text not null,
+  estado text not null default 'pendiente' check (estado in ('pendiente', 'en_progreso', 'cumplida')),
+  foto_url text,
+  fecha_cumplida date,
+  created_at timestamptz default now()
+);
+
+-- 3. INGRESOS (Aportes - Sin nombres de donantes por diseño)
+create table if not exists public.ingresos (
+  id uuid default gen_random_uuid() primary key,
+  fecha date not null default current_date,
+  monto bigint not null check (monto > 0),
+  referencia text,
+  created_at timestamptz default now()
+);
+
+-- 4. GASTOS (Compras en negocios de Pereira + factura)
+create table if not exists public.gastos (
+  id uuid default gen_random_uuid() primary key,
+  fecha date not null default current_date,
+  que_se_compro text not null,
+  negocio_pereira text not null,
+  valor bigint not null check (valor > 0),
+  factura_url text,
+  etapa_id uuid references public.etapas_sueno(id) on delete set null,
+  created_at timestamptz default now()
+);
+
+-- 5. FOTOS ANTES Y DESPUÉS
+create table if not exists public.antes_despues (
+  id uuid default gen_random_uuid() primary key,
+  titulo_corto text,
+  foto_antes_url text not null,
+  foto_despues_url text not null,
+  orden integer not null default 0,
+  created_at timestamptz default now()
+);
+
+-- 6. PATROCINADORES
+create table if not exists public.patrocinadores (
+  id uuid default gen_random_uuid() primary key,
+  nombre text not null,
+  logo_url text not null,
+  orden integer not null default 0,
+  activo boolean default true,
+  created_at timestamptz default now()
+);
+
+-- ==========================================
+-- SEGURIDAD: RLS (Público SOLO puede leer)
+-- ==========================================
+alter table public.frases_diarias enable row level security;
+alter table public.etapas_sueno enable row level security;
+alter table public.ingresos enable row level security;
+alter table public.gastos enable row level security;
+alter table public.antes_despues enable row level security;
+alter table public.patrocinadores enable row level security;
+
+drop policy if exists "Lectura publica frases" on public.frases_diarias;
+create policy "Lectura publica frases" on public.frases_diarias for select using (true);
+
+drop policy if exists "Lectura publica etapas" on public.etapas_sueno;
+create policy "Lectura publica etapas" on public.etapas_sueno for select using (true);
+
+drop policy if exists "Lectura publica ingresos" on public.ingresos;
+create policy "Lectura publica ingresos" on public.ingresos for select using (true);
+
+drop policy if exists "Lectura publica gastos" on public.gastos;
+create policy "Lectura publica gastos" on public.gastos for select using (true);
+
+drop policy if exists "Lectura publica antes_despues" on public.antes_despues;
+create policy "Lectura publica antes_despues" on public.antes_despues for select using (true);
+
+drop policy if exists "Lectura publica patrocinadores" on public.patrocinadores;
+create policy "Lectura publica patrocinadores" on public.patrocinadores for select using (true);
+
+-- ==========================================
+-- VISTA SEGURA PARA RESUMEN DE CIFRAS
+-- ==========================================
+create or replace view public.resumen_cifras
+with (security_invoker = true) as
+select
+  coalesce((select sum(monto) from public.ingresos), 0) as total_recolectado,
+  coalesce((select sum(valor) from public.gastos), 0) as total_gastado,
+  coalesce((select sum(monto) from public.ingresos), 0) - coalesce((select sum(valor) from public.gastos), 0) as disponible,
+  coalesce((select count(distinct lower(trim(negocio_pereira))) from public.gastos), 0) as negocios_beneficiados;
+
+grant select on public.resumen_cifras to anon, authenticated;
+
+-- ==========================================
+-- ÍNDICES RECOMENDADOS
+-- ==========================================
+create index if not exists idx_gastos_fecha on public.gastos (fecha desc);
+create index if not exists idx_etapas_orden on public.etapas_sueno (orden);
+create index if not exists idx_antes_despues_orden on public.antes_despues (orden);
+create index if not exists idx_patrocinadores_orden on public.patrocinadores (orden);
+
+-- ==========================================
+-- STORAGE: BUCKET PÚBLICO "fotos" (SOLO LECTURA PÚBLICA)
+-- ==========================================
+insert into storage.buckets (id, name, public)
+values ('fotos', 'fotos', true)
+on conflict (id) do update set public = true;
+
+drop policy if exists "Lectura publica bucket fotos" on storage.objects;
+create policy "Lectura publica bucket fotos"
+on storage.objects for select
+using (bucket_id = 'fotos');
+
+-- ==========================================
+-- DATOS DE EJEMPLO INICIALES (reemplazables por datos reales)
+-- ==========================================
+insert into public.frases_diarias (texto, activa, orden) values
+  ('Todos hemos tenido un terremoto por dentro. Hoy nos levantamos juntos.', true, 1),
+  ('Cuando una familia de Pereira vuelve a abrir su taller, gana toda la ciudad.', true, 2),
+  ('Cada ladrillo comprado aquí deja esperanza en dos hogares.', true, 3),
+  ('No estamos volviendo atrás: estamos construyendo un sueño más grande.', true, 4),
+  ('Lo bonito de caer acompañado es descubrir cuántas manos te sostienen.', true, 5);
+
+insert into public.etapas_sueno (orden, titulo, estado, foto_url, fecha_cumplida) values
+  (1, 'Limpieza del terreno', 'cumplida', '/images/etapa-limpieza.svg', '2026-08-22'),
+  (2, 'Bases y fosa nueva', 'cumplida', '/images/etapa-fosa.svg', '2026-09-18'),
+  (3, 'Techo y estructura', 'en_progreso', '/images/etapa-techo.svg', null),
+  (4, 'Herramienta y piso', 'pendiente', null, null),
+  (5, 'Segundo piso familiar', 'pendiente', null, null),
+  (6, 'Capacitación en vehículos eléctricos', 'pendiente', null, null);
+
+insert into public.ingresos (fecha, monto, referencia) values
+  ('2026-08-18', 2450000, 'Transferencia'),
+  ('2026-08-29', 3800000, 'Wompi'),
+  ('2026-09-10', 4150000, 'Transferencia'),
+  ('2026-09-25', 2900000, 'Wompi');
+
+insert into public.gastos (fecha, que_se_compro, negocio_pereira, valor, factura_url) values
+  ('2026-08-21', 'Volqueta de escombros y limpieza inicial', 'Transportes El Café Pereira', 680000, '/images/factura-ejemplo.svg'),
+  ('2026-09-04', 'Cemento, arena y varilla para la fosa', 'Depósito La 30 Pereira', 3120000, '/images/factura-ejemplo.svg'),
+  ('2026-09-15', 'Pintura anticorrosiva y sellador de piso', 'Ferretería y Pinturas Pintuley', 1450000, '/images/factura-ejemplo.svg'),
+  ('2026-09-22', 'Perfiles metálicos para cubierta', 'Aceros Risaralda', 2390000, '/images/factura-ejemplo.svg');
+
+insert into public.antes_despues (titulo_corto, foto_antes_url, foto_despues_url, orden) values
+  ('Terreno y fosa del taller (ejemplo)', '/images/antes-ejemplo.svg', '/images/despues-ejemplo.svg', 1);
+
+insert into public.patrocinadores (nombre, logo_url, orden, activo) values
+  ('Pintuley', '/images/logo-pintuley.svg', 1, true),
+  ('Pintubebé', '/images/logo-pintubebe.svg', 2, true);
