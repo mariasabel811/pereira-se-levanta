@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="Pintubebé">
+  <rect width="320" height="120" rx="24" fill="#FAF6F0"/>
+  <circle cx="58" cy="60" r="28" fill="#7E9A84"/>
+  <circle cx="58" cy="54" r="12" fill="#F2CE7E"/>
+  <path d="M40 78 C46 66 70 66 76 78" fill="none" stroke="#FAF6F0" stroke-width="5" stroke-linecap="round"/>
+  <text x="104" y="70" font-family="Nunito, Trebuchet MS, sans-serif" font-size="30" font-weight="700" fill="#3A322C">Pintubebé</text>
+</svg>
