@@ -125,18 +125,18 @@ using (bucket_id = 'fotos');
 -- ==========================================
 insert into public.frases_diarias (texto, activa, orden) values
   ('Todos hemos tenido un terremoto por dentro. Hoy nos levantamos juntos.', true, 1),
-  ('Cuando una familia de Pereira vuelve a abrir su taller, gana toda la ciudad.', true, 2),
-  ('Cada ladrillo comprado aquí deja esperanza en dos hogares.', true, 3),
+  ('Cuando el taller de Nelson vuelve a abrir, gana toda Pereira.', true, 2),
+  ('Cada herramienta y cada ladrillo comprado en Pereira levanta un taller y apoya a todo un barrio.', true, 3),
   ('No estamos volviendo atrás: estamos construyendo un sueño más grande.', true, 4),
   ('Lo bonito de caer acompañado es descubrir cuántas manos te sostienen.', true, 5);
 
 insert into public.etapas_sueno (orden, titulo, estado, foto_url, fecha_cumplida) values
-  (1, 'Limpieza del terreno', 'cumplida', '/images/etapa-limpieza.svg', '2026-08-22'),
-  (2, 'Bases y fosa nueva', 'cumplida', '/images/etapa-fosa.svg', '2026-09-18'),
-  (3, 'Techo y estructura', 'en_progreso', '/images/etapa-techo.svg', null),
-  (4, 'Herramienta y piso', 'pendiente', null, null),
-  (5, 'Segundo piso familiar', 'pendiente', null, null),
-  (6, 'Capacitación en vehículos eléctricos', 'pendiente', null, null);
+  (1, 'Limpieza de escombros', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-escombros.jpg', '2026-08-22'),
+  (2, 'Techo nuevo y estructura', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-techo-nuevo.jpg', '2026-09-18'),
+  (3, 'Piso epóxico y bahías', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-taller-bahias.jpg', '2026-10-25'),
+  (4, 'Movilidad eléctrica e iluminación', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-cargador-ev.jpg', '2026-11-20'),
+  (5, 'Oficinas del segundo piso', 'en_progreso', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-segundo-piso.jpg', null),
+  (6, 'Equipamiento completo del taller', 'pendiente', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/ev-tesla-taller.jpg', null);
 
 insert into public.ingresos (fecha, monto, referencia) values
   ('2026-08-18', 2450000, 'Transferencia'),
@@ -145,13 +145,14 @@ insert into public.ingresos (fecha, monto, referencia) values
   ('2026-09-25', 2900000, 'Wompi');
 
 insert into public.gastos (fecha, que_se_compro, negocio_pereira, valor, factura_url) values
-  ('2026-08-21', 'Volqueta de escombros y limpieza inicial', 'Transportes El Café Pereira', 680000, '/images/factura-ejemplo.svg'),
-  ('2026-09-04', 'Cemento, arena y varilla para la fosa', 'Depósito La 30 Pereira', 3120000, '/images/factura-ejemplo.svg'),
-  ('2026-09-15', 'Pintura anticorrosiva y sellador de piso', 'Ferretería y Pinturas Pintuley', 1450000, '/images/factura-ejemplo.svg'),
-  ('2026-09-22', 'Perfiles metálicos para cubierta', 'Aceros Risaralda', 2390000, '/images/factura-ejemplo.svg');
+  ('2026-08-21', 'Volqueta de escombros y limpieza inicial', 'Transportes El Café Pereira', 680000, null),
+  ('2026-09-04', 'Cemento, arena y varilla para la estructura', 'Depósito La 30 Pereira', 3120000, null),
+  ('2026-09-15', 'Pintura anticorrosiva y sellador de piso', 'Ferretería y Pinturas Pintuley', 1450000, null),
+  ('2026-09-22', 'Perfiles metálicos para cubierta', 'Aceros Risaralda', 2390000, null);
 
 insert into public.antes_despues (titulo_corto, foto_antes_url, foto_despues_url, orden) values
-  ('Terreno y fosa del taller (ejemplo)', '/images/antes-ejemplo.svg', '/images/despues-ejemplo.svg', 1);
+  ('El taller tras el sismo vs. hoy en marcha', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/antes-colapso-1.jpg', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-taller-bahias.jpg', 1),
+  ('La fachada afectada vs. el taller en pie', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/antes-fachada-sismo.jpg', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/exterior-contraste.jpg', 2);
 
 insert into public.patrocinadores (nombre, logo_url, orden, activo) values
   ('Pintuley', '/images/logo-pintuley.svg', 1, true),

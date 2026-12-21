@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { FacturaMuestra } from "@/components/FacturaMuestra";
 import { FotoModal } from "@/components/FotoModal";
 import { formatoCop, formatoFechaCorta } from "@/lib/formato";
 import type { Gasto, ResumenCifras } from "@/lib/types";
+
+function esFacturaReal(url: string | null): url is string {
+  if (!url) return false;
+  return !url.endsWith(".svg") && !url.includes("factura-ejemplo");
+}
 
 type CifrasTransparentesProps = {
   cifras: ResumenCifras;
@@ -15,9 +21,10 @@ export function CifrasTransparentes({
   gastos,
 }: CifrasTransparentesProps) {
   const [abierto, setAbierto] = useState(false);
-  const [factura, setFactura] = useState<{ src: string; alt: string } | null>(
-    null,
-  );
+  const [factura, setFactura] = useState<{
+    src: string | null;
+    alt: string;
+  } | null>(null);
 
   return (
     <section className="aparecer px-5 py-8 sm:px-8" aria-labelledby="cifras-titulo">
@@ -92,26 +99,36 @@ export function CifrasTransparentes({
                       {formatoCop(gasto.valor)}
                     </p>
                   </div>
-                  {gasto.factura_url ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setFactura({
-                          src: gasto.factura_url!,
-                          alt: `Factura de ${gasto.que_se_compro}`,
-                        })
-                      }
-                      className="shrink-0 overflow-hidden rounded-2xl border border-papel-hondo"
-                      aria-label={`Ver factura de ${gasto.que_se_compro}`}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFactura({
+                        src: esFacturaReal(gasto.factura_url)
+                          ? gasto.factura_url
+                          : null,
+                        alt: esFacturaReal(gasto.factura_url)
+                          ? `Factura de ${gasto.que_se_compro}`
+                          : "Factura de muestra (en espera de la cuenta dedicada)",
+                      })
+                    }
+                    className="shrink-0 overflow-hidden rounded-2xl border border-papel-hondo"
+                    aria-label={
+                      esFacturaReal(gasto.factura_url)
+                        ? `Ver factura de ${gasto.que_se_compro}`
+                        : "Ver factura de muestra"
+                    }
+                  >
+                    {esFacturaReal(gasto.factura_url) ? (
+                      // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={gasto.factura_url}
                         alt=""
                         className="h-20 w-16 object-cover"
                       />
-                    </button>
-                  ) : null}
+                    ) : (
+                      <FacturaMuestra compacta />
+                    )}
+                  </button>
                 </li>
               ))}
             </ul>
@@ -121,10 +138,12 @@ export function CifrasTransparentes({
 
       {factura ? (
         <FotoModal
-          src={factura.src}
+          src={factura.src ?? undefined}
           alt={factura.alt}
           onClose={() => setFactura(null)}
-        />
+        >
+          {factura.src ? undefined : <FacturaMuestra />}
+        </FotoModal>
       ) : null}
     </section>
   );

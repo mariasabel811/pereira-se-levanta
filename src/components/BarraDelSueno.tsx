@@ -33,7 +33,7 @@ export function BarraDelSueno({ etapas }: BarraDelSuenoProps) {
           El sueño
         </h2>
         <p className="mt-2 text-center text-sm text-tinta-suave">
-          Paso a paso, con las manos de Pereira.
+          El taller, paso a paso.
         </p>
 
         <ol className="relative mt-8 space-y-4 md:grid md:grid-cols-3 md:items-stretch md:gap-5 md:space-y-0 lg:grid-cols-6">

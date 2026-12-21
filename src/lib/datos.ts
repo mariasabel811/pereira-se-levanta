@@ -28,6 +28,74 @@ function listaOEjemplo<T>(filas: T[] | null | undefined, ejemplo: T[]): {
   return { filas, ejemplo: false };
 }
 
+const ILUSTRACIONES_VIEJAS = [
+  "etapa-limpieza.svg",
+  "etapa-fosa.svg",
+  "etapa-techo.svg",
+  "antes-ejemplo.svg",
+  "despues-ejemplo.svg",
+  "factura-ejemplo.svg",
+];
+
+function tieneIlustracion(url: string | null | undefined): boolean {
+  if (!url) return false;
+  return ILUSTRACIONES_VIEJAS.some((nombre) => url.includes(nombre));
+}
+
+function textoDeCasa(texto: string | null | undefined): boolean {
+  if (!texto) return false;
+  const normalizado = texto.toLowerCase();
+  return (
+    normalizado.includes("hogar") ||
+    normalizado.includes("vivienda") ||
+    normalizado.includes("piso familiar") ||
+    normalizado.includes("en casas") ||
+    normalizado.includes("una familia de pereira")
+  );
+}
+
+function frasesDesactualizadas(frases: FraseDiaria[]): boolean {
+  return frases.some((frase) => textoDeCasa(frase.texto));
+}
+
+const ETAPAS_ANTERIORES = [
+  "limpieza del terreno",
+  "bases y fosa nueva",
+  "techo y estructura",
+  "herramienta y piso",
+  "segundo piso familiar",
+  "capacitación en vehículos eléctricos",
+];
+
+function etapasDesactualizadas(etapas: EtapaSueno[]): boolean {
+  return etapas.some((etapa) => {
+    const titulo = etapa.titulo.toLowerCase();
+    return (
+      tieneIlustracion(etapa.foto_url) ||
+      textoDeCasa(etapa.titulo) ||
+      ETAPAS_ANTERIORES.includes(titulo)
+    );
+  });
+}
+
+function fotosDesactualizadas(fotos: FotoAntesDespues[]): boolean {
+  return fotos.some(
+    (foto) =>
+      tieneIlustracion(foto.foto_antes_url) ||
+      tieneIlustracion(foto.foto_despues_url) ||
+      textoDeCasa(foto.titulo_corto) ||
+      (foto.titulo_corto ?? "").toLowerCase().includes("ejemplo"),
+  );
+}
+
+function gastosSinIlustracion(gastos: Gasto[]): Gasto[] {
+  return gastos.map((gasto) =>
+    tieneIlustracion(gasto.factura_url)
+      ? { ...gasto, factura_url: null }
+      : gasto,
+  );
+}
+
 function cifrasVacias(cifras: ResumenCifras | null): boolean {
   if (!cifras) return true;
   return (
@@ -97,22 +165,36 @@ export async function cargarDatos(): Promise<DatosPagina> {
         .order("orden", { ascending: true }),
     ]);
 
-  const frases = listaOEjemplo(
+  const frasesRemotas = listaOEjemplo(
     frasesRes.error ? null : (frasesRes.data as FraseDiaria[] | null),
     frasesEjemplo,
   );
-  const etapas = listaOEjemplo(
+  const etapasRemotas = listaOEjemplo(
     etapasRes.error ? null : (etapasRes.data as EtapaSueno[] | null),
     etapasEjemplo,
   );
-  const gastos = listaOEjemplo(
+  const gastosRemotos = listaOEjemplo(
     gastosRes.error ? null : (gastosRes.data as Gasto[] | null),
     gastosEjemplo,
   );
-  const fotos = listaOEjemplo(
+  const fotosRemotas = listaOEjemplo(
     fotosRes.error ? null : (fotosRes.data as FotoAntesDespues[] | null),
     antesDespuesEjemplo,
   );
+
+  const frases = frasesDesactualizadas(frasesRemotas.filas)
+    ? { filas: frasesEjemplo, ejemplo: true }
+    : frasesRemotas;
+  const etapas = etapasDesactualizadas(etapasRemotas.filas)
+    ? { filas: etapasEjemplo, ejemplo: true }
+    : etapasRemotas;
+  const gastos = {
+    filas: gastosSinIlustracion(gastosRemotos.filas),
+    ejemplo: gastosRemotos.ejemplo,
+  };
+  const fotos = fotosDesactualizadas(fotosRemotas.filas)
+    ? { filas: antesDespuesEjemplo, ejemplo: true }
+    : fotosRemotas;
   const patrocinadores = listaOEjemplo(
     patrocinioRes.error
       ? null
