@@ -19,7 +19,7 @@ export function NegociosPereira({ cantidad }: NegociosPereiraProps) {
           {cantidad}
         </p>
         <p className="mx-auto mt-4 max-w-md text-base text-tinta-suave">
-          Cada compra se queda aquí, en casas y ferreterías de la ciudad.
+          Cada compra se queda aquí, en negocios y ferreterías de la ciudad.
         </p>
       </div>
     </section>

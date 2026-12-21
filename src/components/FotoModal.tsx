@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 type FotoModalProps = {
-  src: string;
+  src?: string;
   alt: string;
   onClose: () => void;
+  children?: ReactNode;
 };
 
-export function FotoModal({ src, alt, onClose }: FotoModalProps) {
+export function FotoModal({ src, alt, onClose, children }: FotoModalProps) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -44,12 +45,18 @@ export function FotoModal({ src, alt, onClose }: FotoModalProps) {
             Cerrar
           </button>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt}
-          className="max-h-[calc(90vh-4.5rem)] w-full bg-papel-hondo object-contain"
-        />
+        {children != null
+          ? children
+          : src
+            ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={src}
+                  alt={alt}
+                  className="max-h-[calc(90vh-4.5rem)] w-full bg-papel-hondo object-contain"
+                />
+              )
+            : null}
       </div>
     </div>,
     document.body,

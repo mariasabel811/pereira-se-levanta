@@ -1,3 +1,4 @@
+import { fotoTaller } from "@/lib/fotos";
 import type {
   EtapaSueno,
   FotoAntesDespues,
@@ -16,13 +17,14 @@ export const frasesEjemplo: FraseDiaria[] = [
   },
   {
     id: "frase-2",
-    texto: "Cuando una familia de Pereira vuelve a abrir su taller, gana toda la ciudad.",
+    texto: "Cuando el taller de Nelson vuelve a abrir, gana toda Pereira.",
     activa: true,
     orden: 2,
   },
   {
     id: "frase-3",
-    texto: "Cada ladrillo comprado aquí deja esperanza en dos hogares.",
+    texto:
+      "Cada herramienta y cada ladrillo comprado en Pereira levanta un taller y apoya a todo un barrio.",
     activa: true,
     orden: 3,
   },
@@ -44,49 +46,49 @@ export const etapasEjemplo: EtapaSueno[] = [
   {
     id: "etapa-1",
     orden: 1,
-    titulo: "Limpieza del terreno",
+    titulo: "Limpieza de escombros",
     estado: "cumplida",
-    foto_url: "/images/etapa-limpieza.svg",
+    foto_url: fotoTaller("obra-escombros.jpg"),
     fecha_cumplida: "2026-08-22",
   },
   {
     id: "etapa-2",
     orden: 2,
-    titulo: "Bases y fosa nueva",
+    titulo: "Techo nuevo y estructura",
     estado: "cumplida",
-    foto_url: "/images/etapa-fosa.svg",
+    foto_url: fotoTaller("obra-techo-nuevo.jpg"),
     fecha_cumplida: "2026-09-18",
   },
   {
     id: "etapa-3",
     orden: 3,
-    titulo: "Techo y estructura",
-    estado: "en_progreso",
-    foto_url: "/images/etapa-techo.svg",
-    fecha_cumplida: null,
+    titulo: "Piso epóxico y bahías",
+    estado: "cumplida",
+    foto_url: fotoTaller("despues-taller-bahias.jpg"),
+    fecha_cumplida: "2026-10-25",
   },
   {
     id: "etapa-4",
     orden: 4,
-    titulo: "Herramienta y piso",
-    estado: "pendiente",
-    foto_url: null,
-    fecha_cumplida: null,
+    titulo: "Movilidad eléctrica e iluminación",
+    estado: "cumplida",
+    foto_url: fotoTaller("despues-cargador-ev.jpg"),
+    fecha_cumplida: "2026-11-20",
   },
   {
     id: "etapa-5",
     orden: 5,
-    titulo: "Segundo piso familiar",
-    estado: "pendiente",
-    foto_url: null,
+    titulo: "Oficinas del segundo piso",
+    estado: "en_progreso",
+    foto_url: fotoTaller("obra-segundo-piso.jpg"),
     fecha_cumplida: null,
   },
   {
     id: "etapa-6",
     orden: 6,
-    titulo: "Capacitación en vehículos eléctricos",
+    titulo: "Equipamiento completo del taller",
     estado: "pendiente",
-    foto_url: null,
+    foto_url: fotoTaller("ev-tesla-taller.jpg"),
     fecha_cumplida: null,
   },
 ];
@@ -98,15 +100,15 @@ export const gastosEjemplo: Gasto[] = [
     que_se_compro: "Volqueta de escombros y limpieza inicial",
     negocio_pereira: "Transportes El Café Pereira",
     valor: 680000,
-    factura_url: "/images/factura-ejemplo.svg",
+    factura_url: null,
   },
   {
     id: "gasto-2",
     fecha: "2026-09-04",
-    que_se_compro: "Cemento, arena y varilla para la fosa",
+    que_se_compro: "Cemento, arena y varilla para la estructura",
     negocio_pereira: "Depósito La 30 Pereira",
     valor: 3120000,
-    factura_url: "/images/factura-ejemplo.svg",
+    factura_url: null,
   },
   {
     id: "gasto-3",
@@ -114,7 +116,7 @@ export const gastosEjemplo: Gasto[] = [
     que_se_compro: "Pintura anticorrosiva y sellador de piso",
     negocio_pereira: "Ferretería y Pinturas Pintuley",
     valor: 1450000,
-    factura_url: "/images/factura-ejemplo.svg",
+    factura_url: null,
   },
   {
     id: "gasto-4",
@@ -122,7 +124,7 @@ export const gastosEjemplo: Gasto[] = [
     que_se_compro: "Perfiles metálicos para cubierta",
     negocio_pereira: "Aceros Risaralda",
     valor: 2390000,
-    factura_url: "/images/factura-ejemplo.svg",
+    factura_url: null,
   },
 ];
 
@@ -136,10 +138,17 @@ export const cifrasEjemplo: ResumenCifras = {
 export const antesDespuesEjemplo: FotoAntesDespues[] = [
   {
     id: "antes-1",
-    titulo_corto: "Terreno y fosa del taller (ejemplo)",
-    foto_antes_url: "/images/antes-ejemplo.svg",
-    foto_despues_url: "/images/despues-ejemplo.svg",
+    titulo_corto: "El taller tras el sismo vs. hoy en marcha",
+    foto_antes_url: fotoTaller("antes-colapso-1.jpg"),
+    foto_despues_url: fotoTaller("despues-taller-bahias.jpg"),
     orden: 1,
+  },
+  {
+    id: "antes-2",
+    titulo_corto: "La fachada afectada vs. el taller en pie",
+    foto_antes_url: fotoTaller("antes-fachada-sismo.jpg"),
+    foto_despues_url: fotoTaller("exterior-contraste.jpg"),
+    orden: 2,
   },
 ];
 
