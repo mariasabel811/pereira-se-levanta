@@ -7,12 +7,10 @@ export function FranjaTaller() {
       aria-label="Fotos reales del taller de Nelson"
     >
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-        {fotosPortada.map((foto, indice) => (
+        {fotosPortada.map((foto) => (
           <figure
             key={foto.src}
-            className={`overflow-hidden rounded-[1.35rem] bg-papel-hondo ${
-              indice === 0 ? "col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[3/4]" : "aspect-[3/4]"
-            }`}
+            className="aspect-[4/5] overflow-hidden rounded-[1.35rem] bg-papel-hondo sm:aspect-[3/4]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

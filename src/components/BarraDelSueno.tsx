@@ -51,10 +51,10 @@ export function BarraDelSueno({ etapas }: BarraDelSuenoProps) {
                   {etapa.orden}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-base font-bold text-tinta md:min-h-[3.6rem]">
+                  <span className="block font-display text-base font-bold text-tinta md:min-h-[4.8rem]">
                     {etapa.titulo}
                   </span>
-                  <span className="mt-1 block text-xs tracking-wide text-tinta-suave uppercase">
+                  <span className="mt-1 mb-1 block text-xs tracking-wide text-tinta-suave uppercase md:mb-2">
                     {etapa.estado === "cumplida"
                       ? etapa.fecha_cumplida
                         ? formatoFechaCorta(etapa.fecha_cumplida)
