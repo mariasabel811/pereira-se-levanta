@@ -7,7 +7,7 @@ export function FacturaMuestra({ compacta = false }: FacturaMuestraProps) {
     return (
       <div className="flex h-20 w-16 flex-col items-center justify-center rounded-2xl border border-papel-hondo bg-papel px-1.5 text-center">
         <span className="font-display text-[10px] font-bold leading-tight text-tinta">
-          Factura
+          Soporte
         </span>
         <span className="mt-1 text-[9px] leading-tight text-tinta-suave">
           de muestra
@@ -23,10 +23,10 @@ export function FacturaMuestra({ compacta = false }: FacturaMuestraProps) {
           Pereira se levanta
         </p>
         <h3 className="mt-4 font-display text-2xl font-bold text-tinta">
-          Factura de muestra
+          Factura / soporte de reconstrucción (muestra)
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-tinta-suave">
-          (en espera de la cuenta dedicada)
+          En espera de las facturas y créditos reales de Nelson.
         </p>
       </div>
     </div>

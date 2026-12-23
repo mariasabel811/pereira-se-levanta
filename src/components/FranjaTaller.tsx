@@ -4,7 +4,7 @@ export function FranjaTaller() {
   return (
     <section
       className="aparecer px-4 pt-4 sm:px-8 sm:pt-6"
-      aria-label="Fotos reales del taller de Nelson"
+      aria-label="Fotos reales del Taller TMG"
     >
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
         {fotosPortada.map((foto) => (

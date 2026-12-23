@@ -17,20 +17,21 @@ export const frasesEjemplo: FraseDiaria[] = [
   },
   {
     id: "frase-2",
-    texto: "Cuando el taller de Nelson vuelve a abrir, gana toda Pereira.",
+    texto: "Cuando el Taller TMG vuelve a abrir, gana toda Pereira.",
     activa: true,
     orden: 2,
   },
   {
     id: "frase-3",
     texto:
-      "Cada herramienta y cada ladrillo comprado en Pereira levanta un taller y apoya a todo un barrio.",
+      "Cada aporte cierra un compromiso de la reconstrucción y deja al taller más cerca de quedar en paz.",
     activa: true,
     orden: 3,
   },
   {
     id: "frase-4",
-    texto: "No estamos volviendo atrás: estamos construyendo un sueño más grande.",
+    texto:
+      "Queremos terminar de levantarnos, con honestidad y gratitud.",
     activa: true,
     orden: 4,
   },
@@ -70,23 +71,23 @@ export const etapasEjemplo: EtapaSueno[] = [
   {
     id: "etapa-4",
     orden: 4,
-    titulo: "Movilidad eléctrica e iluminación",
+    titulo: "Adecuación eléctrica e iluminación",
     estado: "cumplida",
-    foto_url: fotoTaller("despues-cargador-ev.jpg"),
+    foto_url: fotoTaller("despues-luces-hexagonales.jpg"),
     fecha_cumplida: "2026-11-20",
   },
   {
     id: "etapa-5",
     orden: 5,
-    titulo: "Oficinas del segundo piso",
+    titulo: "Cierre de créditos de reconstrucción",
     estado: "en_progreso",
-    foto_url: fotoTaller("obra-segundo-piso.jpg"),
+    foto_url: fotoTaller("obra-equipo-animo.jpg"),
     fecha_cumplida: null,
   },
   {
     id: "etapa-6",
     orden: 6,
-    titulo: "Equipamiento completo del taller",
+    titulo: "Taller TMG libre de deudas del sismo",
     estado: "pendiente",
     foto_url: fotoTaller("ev-tesla-taller.jpg"),
     fecha_cumplida: null,
@@ -121,7 +122,7 @@ export const gastosEjemplo: Gasto[] = [
   {
     id: "gasto-4",
     fecha: "2026-09-22",
-    que_se_compro: "Perfiles metálicos para cubierta",
+    que_se_compro: "Abono a crédito de reconstrucción de cubierta",
     negocio_pereira: "Aceros Risaralda",
     valor: 2390000,
     factura_url: null,

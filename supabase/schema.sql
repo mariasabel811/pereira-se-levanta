@@ -7,7 +7,7 @@ create table if not exists public.frases_diarias (
   created_at timestamptz default now()
 );
 
--- 2. ETAPAS DEL SUEÑO (Barra de progreso por hitos)
+-- 2. ETAPAS DE LA RECONSTRUCCIÓN (Barra de progreso por hitos)
 create table if not exists public.etapas_sueno (
   id uuid default gen_random_uuid() primary key,
   orden integer not null,
@@ -27,7 +27,7 @@ create table if not exists public.ingresos (
   created_at timestamptz default now()
 );
 
--- 4. GASTOS (Compras en negocios de Pereira + factura)
+-- 4. GASTOS (Facturas y abonos de créditos de reconstrucción en Pereira + soporte)
 create table if not exists public.gastos (
   id uuid default gen_random_uuid() primary key,
   fecha date not null default current_date,
@@ -125,18 +125,18 @@ using (bucket_id = 'fotos');
 -- ==========================================
 insert into public.frases_diarias (texto, activa, orden) values
   ('Todos hemos tenido un terremoto por dentro. Hoy nos levantamos juntos.', true, 1),
-  ('Cuando el taller de Nelson vuelve a abrir, gana toda Pereira.', true, 2),
-  ('Cada herramienta y cada ladrillo comprado en Pereira levanta un taller y apoya a todo un barrio.', true, 3),
-  ('No estamos volviendo atrás: estamos construyendo un sueño más grande.', true, 4),
+  ('Cuando el Taller TMG vuelve a abrir, gana toda Pereira.', true, 2),
+  ('Cada aporte cierra un compromiso de la reconstrucción y deja al taller más cerca de quedar en paz.', true, 3),
+  ('Queremos terminar de levantarnos, con honestidad y gratitud.', true, 4),
   ('Lo bonito de caer acompañado es descubrir cuántas manos te sostienen.', true, 5);
 
 insert into public.etapas_sueno (orden, titulo, estado, foto_url, fecha_cumplida) values
   (1, 'Limpieza de escombros', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-escombros.jpg', '2026-08-22'),
   (2, 'Techo nuevo y estructura', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-techo-nuevo.jpg', '2026-09-18'),
   (3, 'Piso epóxico y bahías', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-taller-bahias.jpg', '2026-10-25'),
-  (4, 'Movilidad eléctrica e iluminación', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-cargador-ev.jpg', '2026-11-20'),
-  (5, 'Oficinas del segundo piso', 'en_progreso', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-segundo-piso.jpg', null),
-  (6, 'Equipamiento completo del taller', 'pendiente', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/ev-tesla-taller.jpg', null);
+  (4, 'Adecuación eléctrica e iluminación', 'cumplida', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-luces-hexagonales.jpg', '2026-11-20'),
+  (5, 'Cierre de créditos de reconstrucción', 'en_progreso', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-equipo-animo.jpg', null),
+  (6, 'Taller TMG libre de deudas del sismo', 'pendiente', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/ev-tesla-taller.jpg', null);
 
 insert into public.ingresos (fecha, monto, referencia) values
   ('2026-08-18', 2450000, 'Transferencia'),
@@ -148,7 +148,7 @@ insert into public.gastos (fecha, que_se_compro, negocio_pereira, valor, factura
   ('2026-08-21', 'Volqueta de escombros y limpieza inicial', 'Transportes El Café Pereira', 680000, null),
   ('2026-09-04', 'Cemento, arena y varilla para la estructura', 'Depósito La 30 Pereira', 3120000, null),
   ('2026-09-15', 'Pintura anticorrosiva y sellador de piso', 'Ferretería y Pinturas Pintuley', 1450000, null),
-  ('2026-09-22', 'Perfiles metálicos para cubierta', 'Aceros Risaralda', 2390000, null);
+  ('2026-09-22', 'Abono a crédito de reconstrucción de cubierta', 'Aceros Risaralda', 2390000, null);
 
 insert into public.antes_despues (titulo_corto, foto_antes_url, foto_despues_url, orden) values
   ('El taller tras el sismo vs. hoy en marcha', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/antes-colapso-1.jpg', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-taller-bahias.jpg', 1),
