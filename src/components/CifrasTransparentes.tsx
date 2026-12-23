@@ -14,11 +14,13 @@ function esFacturaReal(url: string | null): url is string {
 type CifrasTransparentesProps = {
   cifras: ResumenCifras;
   gastos: Gasto[];
+  usandoEjemplo: boolean;
 };
 
 export function CifrasTransparentes({
   cifras,
   gastos,
+  usandoEjemplo,
 }: CifrasTransparentesProps) {
   const [abierto, setAbierto] = useState(false);
   const [factura, setFactura] = useState<{
@@ -36,15 +38,18 @@ export function CifrasTransparentes({
           Cada peso
         </h2>
         <p className="mt-2 text-center text-sm text-tinta-suave">
-          Entra, sale y se puede ver.
+          Recaudado, abonado a la reconstrucción y listo para el próximo abono.
         </p>
 
         <div className="tarjeta mt-6 px-5 py-8 text-center sm:px-8">
           <p className="text-sm tracking-wide text-tinta-suave uppercase">
-            Total recolectado
+            Recaudado
           </p>
           <p className="mt-2 font-display text-4xl font-extrabold text-tinta sm:text-6xl">
             {formatoCop(cifras.total_recolectado)}
+          </p>
+          <p className="mt-2 text-sm text-tinta-suave">
+            Total solidario · sin nombres de donantes
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -55,19 +60,19 @@ export function CifrasTransparentes({
               className="rounded-[1.4rem] bg-terracota-suave/25 px-4 py-5 text-left transition duration-300 hover:bg-terracota-suave/40"
             >
               <span className="block text-xs tracking-wide text-tinta-suave uppercase">
-                Gastado
+                Abonado a reconstrucción
               </span>
               <span className="mt-1 block font-display text-2xl font-bold text-tinta sm:text-3xl">
                 {formatoCop(cifras.total_gastado)}
               </span>
               <span className="mt-2 block text-sm text-terracota">
-                {abierto ? "Ocultar compras" : "Ver compras"}
+                {abierto ? "Ocultar soportes" : "Ver facturas y abonos"}
               </span>
             </button>
 
             <div className="rounded-[1.4rem] bg-salvia-suave/30 px-4 py-5 text-left">
               <p className="text-xs tracking-wide text-tinta-suave uppercase">
-                Disponible
+                Disponible para el próximo abono
               </p>
               <p className="mt-1 font-display text-2xl font-bold text-tinta sm:text-3xl">
                 {formatoCop(cifras.disponible)}
@@ -75,6 +80,13 @@ export function CifrasTransparentes({
             </div>
           </div>
         </div>
+
+        {usandoEjemplo ? (
+          <p className="mt-3 text-center text-sm text-tinta-suave">
+            Cifras y soportes de muestra, hasta cargar las facturas y créditos
+            reales de la reconstrucción.
+          </p>
+        ) : null}
 
         <div
           className={`grid transition-[grid-template-rows] duration-500 ease-out ${
@@ -107,15 +119,15 @@ export function CifrasTransparentes({
                           ? gasto.factura_url
                           : null,
                         alt: esFacturaReal(gasto.factura_url)
-                          ? `Factura de ${gasto.que_se_compro}`
-                          : "Factura de muestra (en espera de la cuenta dedicada)",
+                          ? `Soporte de ${gasto.que_se_compro}`
+                          : "Factura / soporte de reconstrucción (muestra)",
                       })
                     }
                     className="shrink-0 overflow-hidden rounded-2xl border border-papel-hondo"
                     aria-label={
                       esFacturaReal(gasto.factura_url)
-                        ? `Ver factura de ${gasto.que_se_compro}`
-                        : "Ver factura de muestra"
+                        ? `Ver soporte de ${gasto.que_se_compro}`
+                        : "Ver factura / soporte de reconstrucción (muestra)"
                     }
                   >
                     {esFacturaReal(gasto.factura_url) ? (

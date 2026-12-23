@@ -35,6 +35,9 @@ export function ComoAportar() {
           >
             Cómo aportar
           </h2>
+          <p className="mt-3 text-sm text-tinta-suave">
+            Solo para cerrar los créditos de la reconstrucción del Taller TMG.
+          </p>
           <p className="mt-4 text-sm text-tinta-suave">
             Cuenta a nombre de Nelson · Próximamente
           </p>

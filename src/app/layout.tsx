@@ -17,7 +17,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Pereira se levanta",
   description:
-    "Transparencia y esperanza para reconstruir el taller automotriz de Nelson en Pereira: latonería, pintura y movilidad eléctrica.",
+    "Aportes solidarios para cerrar los créditos de reconstrucción del Taller TMG en Pereira, con transparencia y gratitud.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,6 @@
 # Pereira se levanta
 
-Página de transparencia y esperanza para reconstruir el taller de Nelson en Pereira.
+Página de transparencia y esperanza para cerrar los créditos de reconstrucción del Taller TMG en Pereira. Los aportes van solo a esos compromisos.
 
 ## Desarrollo
 

@@ -5,7 +5,7 @@ type PatrocinadoresProps = {
 };
 
 const MENSAJE_WHATSAPP =
-  "Hola, quiero sumar mi negocio de Pereira a Pereira se levanta. ¿Cómo podemos acompañar?";
+  "Hola, quiero apoyar al Taller TMG con visibilidad, publicidad o respaldo a la recuperación. ¿Cómo podemos acompañar?";
 
 export function Patrocinadores({ items }: PatrocinadoresProps) {
   const enlace = `https://wa.me/?text=${encodeURIComponent(MENSAJE_WHATSAPP)}`;
@@ -22,6 +22,10 @@ export function Patrocinadores({ items }: PatrocinadoresProps) {
         >
           Quienes acompañan
         </h2>
+        <p className="mx-auto mt-2 max-w-md text-sm text-tinta-suave">
+          Marcas y aliados: visibilidad, publicidad o respaldo a la
+          recuperación del Taller TMG.
+        </p>
         <ul className="mt-6 flex flex-wrap items-center justify-center gap-4">
           {items.map((item) => (
             <li
@@ -43,7 +47,7 @@ export function Patrocinadores({ items }: PatrocinadoresProps) {
           rel="noopener noreferrer"
           className="mt-8 inline-flex rounded-full bg-salvia px-6 py-3 font-display text-base font-bold text-papel transition duration-300 hover:bg-salvia-suave"
         >
-          WhatsApp para negocios
+          WhatsApp para marcas y aliados
         </a>
       </div>
     </section>

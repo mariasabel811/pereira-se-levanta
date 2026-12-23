@@ -8,7 +8,7 @@ export function fotoTaller(nombre: string): string {
 export const fotosPortada = [
   {
     src: fotoTaller("despues-taller-bahias.jpg"),
-    alt: "Bahías del taller de Nelson, ya en marcha",
+    alt: "Bahías del Taller TMG, ya en marcha",
   },
   {
     src: fotoTaller("despues-luces-hexagonales.jpg"),
@@ -16,7 +16,7 @@ export const fotosPortada = [
   },
   {
     src: fotoTaller("ev-tesla-taller.jpg"),
-    alt: "Vehículo eléctrico en el taller de Nelson",
+    alt: "Vehículo eléctrico en el Taller TMG",
   },
   {
     src: fotoTaller("obra-equipo-animo.jpg"),
