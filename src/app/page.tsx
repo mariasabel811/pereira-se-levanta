@@ -2,6 +2,7 @@ import { AntesDespues } from "@/components/AntesDespues";
 import { BarraDelSueno } from "@/components/BarraDelSueno";
 import { CifrasTransparentes } from "@/components/CifrasTransparentes";
 import { ComoAportar } from "@/components/ComoAportar";
+import { EncabezadoSitio } from "@/components/EncabezadoSitio";
 import { FranjaTaller } from "@/components/FranjaTaller";
 import { FraseDelDia } from "@/components/FraseDelDia";
 import { HistoriaTaller } from "@/components/HistoriaTaller";
@@ -18,6 +19,7 @@ export default async function Home() {
 
   return (
     <div className="relative z-10">
+      <EncabezadoSitio />
       <FranjaTaller />
       <FraseDelDia texto={frase} />
       <HistoriaTaller />

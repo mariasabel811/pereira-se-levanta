@@ -5,6 +5,8 @@ export function fotoTaller(nombre: string): string {
   return `${FOTOS_TALLER}/${nombre}`;
 }
 
+export const LOGO_TMG = fotoTaller("logo-tmg.png");
+
 export const fotosPortada = [
   {
     src: fotoTaller("despues-taller-bahias.jpg"),
