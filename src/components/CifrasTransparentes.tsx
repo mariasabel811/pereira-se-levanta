@@ -14,19 +14,18 @@ function esFacturaReal(url: string | null): url is string {
 type CifrasTransparentesProps = {
   cifras: ResumenCifras;
   gastos: Gasto[];
-  usandoEjemplo: boolean;
 };
 
 export function CifrasTransparentes({
   cifras,
   gastos,
-  usandoEjemplo,
 }: CifrasTransparentesProps) {
   const [abierto, setAbierto] = useState(false);
   const [factura, setFactura] = useState<{
     src: string | null;
     alt: string;
   } | null>(null);
+  const sinMovimientos = gastos.length === 0;
 
   return (
     <section className="aparecer px-5 py-8 sm:px-8" aria-labelledby="cifras-titulo">
@@ -53,22 +52,33 @@ export function CifrasTransparentes({
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <button
-              type="button"
-              aria-expanded={abierto}
-              onClick={() => setAbierto((valor) => !valor)}
-              className="rounded-[1.4rem] bg-terracota-suave/25 px-4 py-5 text-left transition duration-300 hover:bg-terracota-suave/40"
-            >
-              <span className="block text-xs tracking-wide text-tinta-suave uppercase">
-                Abonado a reconstrucción
-              </span>
-              <span className="mt-1 block font-display text-2xl font-bold text-tinta sm:text-3xl">
-                {formatoCop(cifras.total_gastado)}
-              </span>
-              <span className="mt-2 block text-sm text-terracota">
-                {abierto ? "Ocultar soportes" : "Ver facturas y abonos"}
-              </span>
-            </button>
+            {sinMovimientos ? (
+              <div className="rounded-[1.4rem] bg-terracota-suave/25 px-4 py-5 text-left">
+                <p className="text-xs tracking-wide text-tinta-suave uppercase">
+                  Abonado a reconstrucción
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-tinta sm:text-3xl">
+                  {formatoCop(cifras.total_gastado)}
+                </p>
+              </div>
+            ) : (
+              <button
+                type="button"
+                aria-expanded={abierto}
+                onClick={() => setAbierto((valor) => !valor)}
+                className="rounded-[1.4rem] bg-terracota-suave/25 px-4 py-5 text-left transition duration-300 hover:bg-terracota-suave/40"
+              >
+                <span className="block text-xs tracking-wide text-tinta-suave uppercase">
+                  Abonado a reconstrucción
+                </span>
+                <span className="mt-1 block font-display text-2xl font-bold text-tinta sm:text-3xl">
+                  {formatoCop(cifras.total_gastado)}
+                </span>
+                <span className="mt-2 block text-sm text-terracota">
+                  {abierto ? "Ocultar soportes" : "Ver facturas y abonos"}
+                </span>
+              </button>
+            )}
 
             <div className="rounded-[1.4rem] bg-salvia-suave/30 px-4 py-5 text-left">
               <p className="text-xs tracking-wide text-tinta-suave uppercase">
@@ -81,10 +91,11 @@ export function CifrasTransparentes({
           </div>
         </div>
 
-        {usandoEjemplo ? (
-          <p className="mt-3 text-center text-sm text-tinta-suave">
-            Cifras y soportes de muestra, hasta cargar las facturas y créditos
-            reales de la reconstrucción.
+        {sinMovimientos ? (
+          <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-tinta-suave">
+            Campaña recién abierta — aún no se registran aportes ni abonos.
+            Apenas llegue el primer aporte, aquí verás cada peso y cada soporte
+            en tiempo real.
           </p>
         ) : null}
 
@@ -94,56 +105,58 @@ export function CifrasTransparentes({
           }`}
         >
           <div className="overflow-hidden">
-            <ul className="mt-4 space-y-3">
-              {gastos.map((gasto) => (
-                <li key={gasto.id} className="tarjeta flex items-center gap-3 p-4">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs text-tinta-suave">
-                      {formatoFechaCorta(gasto.fecha)}
-                    </p>
-                    <p className="mt-1 font-display text-base font-bold text-tinta">
-                      {gasto.que_se_compro}
-                    </p>
-                    <p className="mt-1 text-sm text-salvia">
-                      {gasto.negocio_pereira}
-                    </p>
-                    <p className="mt-2 font-display text-lg font-bold text-tinta">
-                      {formatoCop(gasto.valor)}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setFactura({
-                        src: esFacturaReal(gasto.factura_url)
-                          ? gasto.factura_url
-                          : null,
-                        alt: esFacturaReal(gasto.factura_url)
-                          ? `Soporte de ${gasto.que_se_compro}`
-                          : "Factura / soporte de reconstrucción (muestra)",
-                      })
-                    }
-                    className="shrink-0 overflow-hidden rounded-2xl border border-papel-hondo"
-                    aria-label={
-                      esFacturaReal(gasto.factura_url)
-                        ? `Ver soporte de ${gasto.que_se_compro}`
-                        : "Ver factura / soporte de reconstrucción (muestra)"
-                    }
-                  >
-                    {esFacturaReal(gasto.factura_url) ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={gasto.factura_url}
-                        alt=""
-                        className="h-20 w-16 object-cover"
-                      />
-                    ) : (
-                      <FacturaMuestra compacta />
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {sinMovimientos ? null : (
+              <ul className="mt-4 space-y-3">
+                {gastos.map((gasto) => (
+                  <li key={gasto.id} className="tarjeta flex items-center gap-3 p-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs text-tinta-suave">
+                        {formatoFechaCorta(gasto.fecha)}
+                      </p>
+                      <p className="mt-1 font-display text-base font-bold text-tinta">
+                        {gasto.que_se_compro}
+                      </p>
+                      <p className="mt-1 text-sm text-salvia">
+                        {gasto.negocio_pereira}
+                      </p>
+                      <p className="mt-2 font-display text-lg font-bold text-tinta">
+                        {formatoCop(gasto.valor)}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFactura({
+                          src: esFacturaReal(gasto.factura_url)
+                            ? gasto.factura_url
+                            : null,
+                          alt: esFacturaReal(gasto.factura_url)
+                            ? `Soporte de ${gasto.que_se_compro}`
+                            : `Soporte pendiente de ${gasto.que_se_compro}`,
+                        })
+                      }
+                      className="shrink-0 overflow-hidden rounded-2xl border border-papel-hondo"
+                      aria-label={
+                        esFacturaReal(gasto.factura_url)
+                          ? `Ver soporte de ${gasto.que_se_compro}`
+                          : `Ver soporte pendiente de ${gasto.que_se_compro}`
+                      }
+                    >
+                      {esFacturaReal(gasto.factura_url) ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={gasto.factura_url}
+                          alt=""
+                          className="h-20 w-16 object-cover"
+                        />
+                      ) : (
+                        <FacturaMuestra compacta />
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>
