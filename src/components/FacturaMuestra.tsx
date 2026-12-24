@@ -10,7 +10,7 @@ export function FacturaMuestra({ compacta = false }: FacturaMuestraProps) {
           Soporte
         </span>
         <span className="mt-1 text-[9px] leading-tight text-tinta-suave">
-          de muestra
+          pendiente
         </span>
       </div>
     );
@@ -23,10 +23,10 @@ export function FacturaMuestra({ compacta = false }: FacturaMuestraProps) {
           Pereira se levanta
         </p>
         <h3 className="mt-4 font-display text-2xl font-bold text-tinta">
-          Factura / soporte de reconstrucción (muestra)
+          Soporte pendiente
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-tinta-suave">
-          En espera de las facturas y créditos reales de Nelson.
+          Cuando esté la foto de esta factura o abono, aparecerá aquí.
         </p>
       </div>
     </div>

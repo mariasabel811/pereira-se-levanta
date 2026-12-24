@@ -55,5 +55,4 @@ export type DatosPagina = {
   gastos: Gasto[];
   antesDespues: FotoAntesDespues[];
   patrocinadores: Patrocinador[];
-  usandoEjemplo: boolean;
 };

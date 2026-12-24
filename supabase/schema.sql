@@ -138,17 +138,7 @@ insert into public.etapas_sueno (orden, titulo, estado, foto_url, fecha_cumplida
   (5, 'Cierre de créditos de reconstrucción', 'en_progreso', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/obra-equipo-animo.jpg', null),
   (6, 'Taller TMG libre de deudas del sismo', 'pendiente', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/ev-tesla-taller.jpg', null);
 
-insert into public.ingresos (fecha, monto, referencia) values
-  ('2026-08-18', 2450000, 'Transferencia'),
-  ('2026-08-29', 3800000, 'Wompi'),
-  ('2026-09-10', 4150000, 'Transferencia'),
-  ('2026-09-25', 2900000, 'Wompi');
-
-insert into public.gastos (fecha, que_se_compro, negocio_pereira, valor, factura_url) values
-  ('2026-08-21', 'Volqueta de escombros y limpieza inicial', 'Transportes El Café Pereira', 680000, null),
-  ('2026-09-04', 'Cemento, arena y varilla para la estructura', 'Depósito La 30 Pereira', 3120000, null),
-  ('2026-09-15', 'Pintura anticorrosiva y sellador de piso', 'Ferretería y Pinturas Pintuley', 1450000, null),
-  ('2026-09-22', 'Abono a crédito de reconstrucción de cubierta', 'Aceros Risaralda', 2390000, null);
+-- ingresos y gastos arrancan vacíos: la campaña empieza en $0 hasta el primer aporte real.
 
 insert into public.antes_despues (titulo_corto, foto_antes_url, foto_despues_url, orden) values
   ('El taller tras el sismo vs. hoy en marcha', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/antes-colapso-1.jpg', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/despues-taller-bahias.jpg', 1),

@@ -4,9 +4,7 @@ import type {
   EtapaSueno,
   FotoAntesDespues,
   FraseDiaria,
-  Gasto,
   Patrocinador,
-  ResumenCifras,
 } from "@/lib/types";
 
 export const frasesEjemplo: FraseDiaria[] = [
@@ -94,48 +92,6 @@ export const etapasEjemplo: EtapaSueno[] = [
     fecha_cumplida: null,
   },
 ];
-
-export const gastosEjemplo: Gasto[] = [
-  {
-    id: "gasto-1",
-    fecha: "2026-08-21",
-    que_se_compro: "Volqueta de escombros y limpieza inicial",
-    negocio_pereira: "Transportes El Café Pereira",
-    valor: 680000,
-    factura_url: null,
-  },
-  {
-    id: "gasto-2",
-    fecha: "2026-09-04",
-    que_se_compro: "Cemento, arena y varilla para la estructura",
-    negocio_pereira: "Depósito La 30 Pereira",
-    valor: 3120000,
-    factura_url: null,
-  },
-  {
-    id: "gasto-3",
-    fecha: "2026-09-15",
-    que_se_compro: "Pintura anticorrosiva y sellador de piso",
-    negocio_pereira: "Ferretería y Pinturas Pintuley",
-    valor: 1450000,
-    factura_url: null,
-  },
-  {
-    id: "gasto-4",
-    fecha: "2026-09-22",
-    que_se_compro: "Abono a crédito de reconstrucción de cubierta",
-    negocio_pereira: "Aceros Risaralda",
-    valor: 2390000,
-    factura_url: null,
-  },
-];
-
-export const cifrasEjemplo: ResumenCifras = {
-  total_recolectado: 13_300_000,
-  total_gastado: 7_640_000,
-  disponible: 5_660_000,
-  negocios_beneficiados: 4,
-};
 
 export const antesDespuesEjemplo: FotoAntesDespues[] = [
   {
