@@ -155,5 +155,5 @@ insert into public.antes_despues (titulo_corto, foto_antes_url, foto_despues_url
   ('La fachada afectada vs. el taller en pie', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/antes-fachada-sismo.jpg', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/exterior-contraste.jpg', 2);
 
 insert into public.patrocinadores (nombre, logo_url, orden, activo) values
-  ('Pintuley', '/images/logo-pintuley.svg', 1, true),
-  ('Pintubebé', '/images/logo-pintubebe.svg', 2, true);
+  ('Pintuley', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/logo-pintuley.png', 1, true),
+  ('Pintu EV', 'https://pzalrrnsjhgouobgdprb.supabase.co/storage/v1/object/public/fotos/logo-pintu-ev.png', 2, true);
