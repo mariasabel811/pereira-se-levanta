@@ -1,71 +1,121 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-const CUENTA = "000-000000-00 (ejemplo)";
+const CUENTA_VISIBLE = "270-666646-06";
+const CUENTA_COPIA = "27066664606";
+const CEDULA_VISIBLE = "42.108.189";
+const CEDULA_COPIA = "42108189";
+
+type CampoCopia = "cuenta" | "cedula";
+
+async function copiarAlPortapapeles(valor: string) {
+  try {
+    await navigator.clipboard.writeText(valor);
+  } catch {
+    const campo = document.createElement("textarea");
+    campo.value = valor;
+    campo.setAttribute("readonly", "");
+    campo.style.position = "absolute";
+    campo.style.left = "-9999px";
+    document.body.appendChild(campo);
+    campo.select();
+    document.execCommand("copy");
+    document.body.removeChild(campo);
+  }
+}
 
 export function ComoAportar() {
-  const [copiado, setCopiado] = useState(false);
+  const [copiado, setCopiado] = useState<CampoCopia | null>(null);
+  const temporizador = useRef<number | null>(null);
 
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(CUENTA);
-    } catch {
-      const campo = document.createElement("textarea");
-      campo.value = CUENTA;
-      campo.setAttribute("readonly", "");
-      campo.style.position = "absolute";
-      campo.style.left = "-9999px";
-      document.body.appendChild(campo);
-      campo.select();
-      document.execCommand("copy");
-      document.body.removeChild(campo);
+  useEffect(() => {
+    return () => {
+      if (temporizador.current) {
+        window.clearTimeout(temporizador.current);
+      }
+    };
+  }, []);
+
+  async function copiar(campo: CampoCopia) {
+    await copiarAlPortapapeles(campo === "cuenta" ? CUENTA_COPIA : CEDULA_COPIA);
+    setCopiado(campo);
+    if (temporizador.current) {
+      window.clearTimeout(temporizador.current);
     }
-    setCopiado(true);
-    window.setTimeout(() => setCopiado(false), 2200);
+    temporizador.current = window.setTimeout(() => setCopiado(null), 2200);
   }
 
   return (
-    <section className="aparecer px-5 py-8 sm:px-8" aria-labelledby="aportar-titulo">
-      <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-[1.3fr_0.9fr]">
-        <div className="tarjeta px-6 py-8">
-          <h2
-            id="aportar-titulo"
-            className="font-display text-2xl font-bold text-tinta sm:text-3xl"
+    <section
+      id="como-aportar"
+      className="aparecer px-5 py-8 sm:px-8"
+      aria-labelledby="aportar-titulo"
+    >
+      <div className="tarjeta mx-auto max-w-3xl px-6 py-8 sm:px-10">
+        <h2
+          id="aportar-titulo"
+          className="font-display text-2xl font-bold text-tinta sm:text-3xl"
+        >
+          Cómo aportar
+        </h2>
+        <p className="mt-3 text-sm text-tinta-suave">
+          Solo para cerrar los créditos de la reconstrucción del Taller TMG.
+        </p>
+
+        <p className="mt-6 text-sm tracking-wide text-salvia uppercase">
+          Bancolombia · Cuenta de Ahorros
+        </p>
+
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <p className="font-display text-3xl font-bold tracking-wide text-tinta sm:text-4xl">
+            {CUENTA_VISIBLE}
+          </p>
+          <button
+            type="button"
+            onClick={() => copiar("cuenta")}
+            className="rounded-full bg-terracota px-5 py-2.5 font-display text-sm font-bold text-papel transition duration-300 hover:bg-terracota-suave"
           >
-            Cómo aportar
-          </h2>
-          <p className="mt-3 text-sm text-tinta-suave">
-            Solo para cerrar los créditos de la reconstrucción del Taller TMG.
-          </p>
-          <p className="mt-4 text-sm text-tinta-suave">
-            Cuenta a nombre de Nelson · Próximamente
-          </p>
-          <p className="mt-3 font-display text-2xl font-bold tracking-wide text-tinta sm:text-3xl">
-            000-000000-00
-            <span className="mt-1 block text-lg font-semibold text-tinta-suave sm:mt-0 sm:inline sm:text-3xl sm:text-tinta">
-              {" "}
-              (ejemplo)
+            {copiado === "cuenta" ? "Copiado" : "Copiar número"}
+          </button>
+        </div>
+
+        <p className="mt-6 text-sm text-tinta-suave">Titular</p>
+        <p className="mt-1 font-display text-xl font-bold text-tinta">
+          Dora Patricia Rojas
+        </p>
+        <p className="mt-1 text-sm italic leading-relaxed text-tinta-suave">
+          Esposa de Nelson · Familia Taller TMG (cuenta dedicada en $0 para
+          estos aportes)
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <p className="text-sm text-tinta">
+            <span className="text-tinta-suave">C.C. </span>
+            <span className="font-display text-lg font-bold tracking-wide">
+              {CEDULA_VISIBLE}
             </span>
           </p>
           <button
             type="button"
-            onClick={copiar}
-            className="mt-6 rounded-full bg-terracota px-6 py-3 font-display text-base font-bold text-papel transition duration-300 hover:bg-terracota-suave"
+            onClick={() => copiar("cedula")}
+            className="rounded-full border border-papel-hondo bg-papel px-4 py-2 font-display text-sm font-semibold text-tinta-suave transition duration-300 hover:border-miel hover:text-tinta"
           >
-            {copiado ? "Copiado" : "Copiar"}
+            {copiado === "cedula" ? "Copiado" : "Copiar C.C."}
           </button>
-          <p className="mt-3 min-h-5 text-sm text-salvia" aria-live="polite">
-            {copiado ? "Número copiado. Gracias por estar." : ""}
-          </p>
         </div>
 
-        <div className="tarjeta flex flex-col items-center justify-center px-6 py-8 text-center">
-          <div className="flex h-40 w-40 items-center justify-center rounded-[1.5rem] border-2 border-dashed border-miel bg-papel-hondo/70">
-            <span className="px-4 text-sm text-tinta-suave">QR de Wompi</span>
-          </div>
-          <p className="mt-4 text-sm text-tinta-suave">Próximamente</p>
-        </div>
+        <p className="mt-3 min-h-5 text-sm text-salvia" aria-live="polite">
+          {copiado === "cuenta"
+            ? "Número copiado. Gracias por estar."
+            : copiado === "cedula"
+              ? "Cédula copiada. Gracias por estar."
+              : ""}
+        </p>
+
+        <p className="mt-5 inline-flex rounded-full bg-papel-hondo px-4 py-2 text-sm text-tinta-suave">
+          Código QR y link de Wompi: próximamente
+        </p>
       </div>
     </section>
   );
