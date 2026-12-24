@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="Pintuley">
-  <rect width="320" height="120" rx="24" fill="#FAF6F0"/>
-  <circle cx="58" cy="60" r="28" fill="#C97B63"/>
-  <path d="M46 68 C46 52 70 52 70 68 C70 80 58 88 58 88 C58 88 46 80 46 68 Z" fill="#F2CE7E"/>
-  <text x="104" y="70" font-family="Nunito, Trebuchet MS, sans-serif" font-size="32" font-weight="700" fill="#3A322C">Pintuley</text>
-</svg>

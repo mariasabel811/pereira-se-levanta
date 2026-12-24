@@ -1,4 +1,5 @@
 import { fotoTaller } from "@/lib/fotos";
+import { LOGO_PINTU_EV, LOGO_PINTULEY } from "@/lib/patrocinio";
 import type {
   EtapaSueno,
   FotoAntesDespues,
@@ -157,14 +158,14 @@ export const patrocinadoresEjemplo: Patrocinador[] = [
   {
     id: "pat-1",
     nombre: "Pintuley",
-    logo_url: "/images/logo-pintuley.svg",
+    logo_url: LOGO_PINTULEY,
     orden: 1,
     activo: true,
   },
   {
     id: "pat-2",
-    nombre: "Pintubebé",
-    logo_url: "/images/logo-pintubebe.svg",
+    nombre: "Pintu EV",
+    logo_url: LOGO_PINTU_EV,
     orden: 2,
     activo: true,
   },

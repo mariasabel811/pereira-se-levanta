@@ -7,6 +7,7 @@ import {
   patrocinadoresEjemplo,
 } from "@/lib/ejemplo-datos";
 import { fechaBogota, indiceDelDia } from "@/lib/formato";
+import { normalizarPatrocinadores } from "@/lib/patrocinio";
 import { crearClientePublico } from "@/lib/supabase";
 import type {
   DatosPagina,
@@ -186,7 +187,7 @@ export async function cargarDatos(): Promise<DatosPagina> {
       cifras: cifrasEjemplo,
       gastos: [...gastosEjemplo].toSorted((a, b) => b.fecha.localeCompare(a.fecha)),
       antesDespues: antesDespuesEjemplo,
-      patrocinadores: patrocinadoresEjemplo,
+      patrocinadores: normalizarPatrocinadores(patrocinadoresEjemplo),
       usandoEjemplo: true,
     };
   }
@@ -274,7 +275,7 @@ export async function cargarDatos(): Promise<DatosPagina> {
     cifras: usarCifrasEjemplo ? cifrasEjemplo : cifrasRemotas!,
     gastos: gastos.filas.toSorted((a, b) => b.fecha.localeCompare(a.fecha)),
     antesDespues: fotos.filas,
-    patrocinadores: patrocinadores.filas,
+    patrocinadores: normalizarPatrocinadores(patrocinadores.filas),
     usandoEjemplo:
       frases.ejemplo ||
       etapas.ejemplo ||

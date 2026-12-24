@@ -26,18 +26,23 @@ export function Patrocinadores({ items }: PatrocinadoresProps) {
           Marcas y aliados: visibilidad, publicidad o respaldo a la
           recuperación del Taller TMG.
         </p>
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <ul className="mt-6 flex flex-wrap items-stretch justify-center gap-3 sm:gap-4">
           {items.map((item) => (
             <li
               key={item.id}
-              className="tarjeta flex h-20 w-44 items-center justify-center px-3"
+              className="tarjeta flex w-[8.75rem] flex-col items-center gap-2.5 px-3 py-4 sm:w-40"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.logo_url}
                 alt={item.nombre}
-                className="max-h-14 w-auto object-contain"
+                width={64}
+                height={64}
+                className="h-16 w-16 rounded-full object-contain ring-1 ring-papel-hondo"
               />
+              <span className="font-display text-sm font-bold text-tinta">
+                {item.nombre}
+              </span>
             </li>
           ))}
         </ul>
