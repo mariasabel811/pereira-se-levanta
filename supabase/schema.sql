@@ -59,8 +59,16 @@ create table if not exists public.patrocinadores (
   created_at timestamptz default now()
 );
 
+-- 7. EVENTOS ANÓNIMOS DE LA PÁGINA (sin PII: solo tipo y dispositivo)
+create table if not exists public.eventos_pagina (
+  id uuid default gen_random_uuid() primary key,
+  tipo text not null check (tipo in ('visita', 'copiar_cuenta', 'copiar_llave', 'copiar_cc', 'ver_qr')),
+  dispositivo text not null check (dispositivo in ('movil', 'escritorio', 'desconocido')),
+  created_at timestamptz default now()
+);
+
 -- ==========================================
--- SEGURIDAD: RLS (Público SOLO puede leer)
+-- SEGURIDAD: RLS (Público lee el contenido; eventos_pagina solo admite INSERT)
 -- ==========================================
 alter table public.frases_diarias enable row level security;
 alter table public.etapas_sueno enable row level security;
@@ -68,6 +76,7 @@ alter table public.ingresos enable row level security;
 alter table public.gastos enable row level security;
 alter table public.antes_despues enable row level security;
 alter table public.patrocinadores enable row level security;
+alter table public.eventos_pagina enable row level security;
 
 drop policy if exists "Lectura publica frases" on public.frases_diarias;
 create policy "Lectura publica frases" on public.frases_diarias for select using (true);
@@ -86,6 +95,18 @@ create policy "Lectura publica antes_despues" on public.antes_despues for select
 
 drop policy if exists "Lectura publica patrocinadores" on public.patrocinadores;
 create policy "Lectura publica patrocinadores" on public.patrocinadores for select using (true);
+
+drop policy if exists "Insercion publica eventos" on public.eventos_pagina;
+create policy "Insercion publica eventos"
+  on public.eventos_pagina
+  for insert
+  to anon, authenticated
+  with check (
+    tipo in ('visita', 'copiar_cuenta', 'copiar_llave', 'copiar_cc', 'ver_qr')
+    and dispositivo in ('movil', 'escritorio', 'desconocido')
+  );
+
+grant insert on public.eventos_pagina to anon, authenticated;
 
 -- ==========================================
 -- VISTA SEGURA PARA RESUMEN DE CIFRAS
