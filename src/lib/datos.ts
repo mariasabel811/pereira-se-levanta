@@ -160,6 +160,21 @@ function gastosReales(filas: Gasto[] | null | undefined): Gasto[] {
   );
 }
 
+function marcaDeTiempo(
+  error: unknown,
+  fila: { created_at?: string | null } | null,
+): string | null {
+  if (error || !fila?.created_at) return null;
+  const parsed = new Date(fila.created_at);
+  return Number.isNaN(parsed.getTime()) ? null : fila.created_at;
+}
+
+function masReciente(a: string | null, b: string | null): string | null {
+  if (!a) return b;
+  if (!b) return a;
+  return new Date(a).getTime() >= new Date(b).getTime() ? a : b;
+}
+
 export function elegirFraseDelDia(frases: FraseDiaria[]): string {
   const activas = frases
     .filter((frase) => frase.activa)
@@ -184,40 +199,61 @@ export async function cargarDatos(): Promise<DatosPagina> {
       gastos: [],
       antesDespues: antesDespuesEjemplo,
       patrocinadores: normalizarPatrocinadores(patrocinadoresEjemplo),
+      ultimaActualizacion: null,
     };
   }
 
-  const [frasesRes, etapasRes, cifrasRes, gastosRes, fotosRes, patrocinioRes] =
-    await Promise.all([
-      supabase
-        .from("frases_diarias")
-        .select("id, texto, activa, orden")
-        .eq("activa", true)
-        .order("orden", { ascending: true }),
-      supabase
-        .from("etapas_sueno")
-        .select("id, orden, titulo, estado, foto_url, fecha_cumplida")
-        .order("orden", { ascending: true }),
-      supabase
-        .from("resumen_cifras")
-        .select(
-          "total_recolectado, total_gastado, disponible, negocios_beneficiados",
-        )
-        .maybeSingle(),
-      supabase
-        .from("gastos")
-        .select("id, fecha, que_se_compro, negocio_pereira, valor, factura_url")
-        .order("fecha", { ascending: false }),
-      supabase
-        .from("antes_despues")
-        .select("id, titulo_corto, foto_antes_url, foto_despues_url, orden")
-        .order("orden", { ascending: true }),
-      supabase
-        .from("patrocinadores")
-        .select("id, nombre, logo_url, orden, activo")
-        .eq("activo", true)
-        .order("orden", { ascending: true }),
-    ]);
+  const [
+    frasesRes,
+    etapasRes,
+    cifrasRes,
+    gastosRes,
+    fotosRes,
+    patrocinioRes,
+    ultimoIngresoRes,
+    ultimoGastoRes,
+  ] = await Promise.all([
+    supabase
+      .from("frases_diarias")
+      .select("id, texto, activa, orden")
+      .eq("activa", true)
+      .order("orden", { ascending: true }),
+    supabase
+      .from("etapas_sueno")
+      .select("id, orden, titulo, estado, foto_url, fecha_cumplida")
+      .order("orden", { ascending: true }),
+    supabase
+      .from("resumen_cifras")
+      .select(
+        "total_recolectado, total_gastado, disponible, negocios_beneficiados",
+      )
+      .maybeSingle(),
+    supabase
+      .from("gastos")
+      .select("id, fecha, que_se_compro, negocio_pereira, valor, factura_url")
+      .order("fecha", { ascending: false }),
+    supabase
+      .from("antes_despues")
+      .select("id, titulo_corto, foto_antes_url, foto_despues_url, orden")
+      .order("orden", { ascending: true }),
+    supabase
+      .from("patrocinadores")
+      .select("id, nombre, logo_url, orden, activo")
+      .eq("activo", true)
+      .order("orden", { ascending: true }),
+    supabase
+      .from("ingresos")
+      .select("created_at")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase
+      .from("gastos")
+      .select("created_at")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ]);
 
   const frasesRemotas = listaOEjemplo(
     frasesRes.error ? null : (frasesRes.data as FraseDiaria[] | null),
@@ -254,6 +290,16 @@ export async function cargarDatos(): Promise<DatosPagina> {
   const gastos = gastosReales(
     gastosRes.error ? null : (gastosRes.data as Gasto[] | null),
   );
+  const ultimaActualizacion = masReciente(
+    marcaDeTiempo(
+      ultimoIngresoRes.error,
+      ultimoIngresoRes.data as { created_at?: string | null } | null,
+    ),
+    marcaDeTiempo(
+      ultimoGastoRes.error,
+      ultimoGastoRes.data as { created_at?: string | null } | null,
+    ),
+  );
 
   return {
     frases,
@@ -262,5 +308,6 @@ export async function cargarDatos(): Promise<DatosPagina> {
     gastos,
     antesDespues: fotos,
     patrocinadores: normalizarPatrocinadores(patrocinadores),
+    ultimaActualizacion,
   };
 }

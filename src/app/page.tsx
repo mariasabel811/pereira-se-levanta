@@ -25,7 +25,11 @@ export default async function Home() {
       <HistoriaTaller />
       <main>
         <BarraDelSueno etapas={datos.etapas} />
-        <CifrasTransparentes cifras={datos.cifras} gastos={datos.gastos} />
+        <CifrasTransparentes
+          cifras={datos.cifras}
+          gastos={datos.gastos}
+          ultimaActualizacion={datos.ultimaActualizacion}
+        />
         <AntesDespues items={datos.antesDespues} />
         <NegociosPereira cantidad={datos.cifras.negocios_beneficiados} />
         <ComoAportar />
