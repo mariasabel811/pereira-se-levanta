@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { FacturaMuestra } from "@/components/FacturaMuestra";
 import { FotoModal } from "@/components/FotoModal";
-import { formatoCop, formatoFechaCorta } from "@/lib/formato";
+import {
+  formatoCop,
+  formatoFechaCorta,
+  formatoFechaHoraBogota,
+} from "@/lib/formato";
 import type { Gasto, ResumenCifras } from "@/lib/types";
 
 function esFacturaReal(url: string | null): url is string {
@@ -14,11 +18,13 @@ function esFacturaReal(url: string | null): url is string {
 type CifrasTransparentesProps = {
   cifras: ResumenCifras;
   gastos: Gasto[];
+  ultimaActualizacion: string | null;
 };
 
 export function CifrasTransparentes({
   cifras,
   gastos,
+  ultimaActualizacion,
 }: CifrasTransparentesProps) {
   const [abierto, setAbierto] = useState(false);
   const [factura, setFactura] = useState<{
@@ -26,6 +32,9 @@ export function CifrasTransparentes({
     alt: string;
   } | null>(null);
   const sinMovimientos = gastos.length === 0;
+  const fechaHora = ultimaActualizacion
+    ? formatoFechaHoraBogota(ultimaActualizacion)
+    : null;
 
   return (
     <section className="aparecer px-5 py-8 sm:px-8" aria-labelledby="cifras-titulo">
@@ -46,6 +55,16 @@ export function CifrasTransparentes({
           </p>
           <p className="mt-2 font-display text-4xl font-extrabold text-tinta sm:text-6xl">
             {formatoCop(cifras.total_recolectado)}
+          </p>
+          {fechaHora ? (
+            <p className="mx-auto mt-4 inline-block max-w-full rounded-full bg-miel-suave/45 px-4 py-1.5 text-sm leading-snug text-tinta">
+              Última actualización: {fechaHora} (hora Colombia)
+            </p>
+          ) : null}
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-tinta-suave">
+            Actualizamos el saldo por cortes cada hora o hora y media (de 8:00
+            a.m. a 7:00 p.m.) mientras terminamos de automatizarlo. Si acabas de
+            aportar, verás tu apoyo reflejado en el próximo corte.
           </p>
           <p className="mt-2 text-sm text-tinta-suave">
             Total solidario · sin nombres de donantes
