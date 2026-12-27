@@ -7,6 +7,8 @@ export function fotoTaller(nombre: string): string {
 
 export const LOGO_TMG = fotoTaller("logo-tmg.png");
 
+export const QR_BANCOLOMBIA_BREB = fotoTaller("qr-bancolombia-breb.jpg");
+
 export const fotosPortada = [
   {
     src: fotoTaller("despues-taller-bahias.jpg"),
