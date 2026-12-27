@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { QR_BANCOLOMBIA_BREB } from "@/lib/fotos";
+import {
+  registrarEventoPagina,
+  type TipoEventoPagina,
+} from "@/lib/track-event";
 
 const CUENTA_VISIBLE = "270-666646-06";
 const CUENTA_COPIA = "27066664606";
@@ -21,6 +25,12 @@ const MENSAJES_COPIA: Record<CampoCopia, string> = {
   cuenta: "Número copiado. Gracias por estar.",
   cedula: "Cédula copiada. Gracias por estar.",
   llave: "Llave copiada. Gracias por estar.",
+};
+
+const EVENTO_COPIA: Record<CampoCopia, TipoEventoPagina> = {
+  cuenta: "copiar_cuenta",
+  cedula: "copiar_cc",
+  llave: "copiar_llave",
 };
 
 async function copiarAlPortapapeles(valor: string) {
@@ -52,6 +62,7 @@ export function ComoAportar() {
   }, []);
 
   async function copiar(campo: CampoCopia) {
+    registrarEventoPagina(EVENTO_COPIA[campo]);
     await copiarAlPortapapeles(VALORES_COPIA[campo]);
     setCopiado(campo);
     if (temporizador.current) {
@@ -156,6 +167,7 @@ export function ComoAportar() {
                 href={QR_BANCOLOMBIA_BREB}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => registrarEventoPagina("ver_qr")}
                 className="mt-3 inline-flex rounded-full bg-salvia px-4 py-2 font-display text-sm font-bold text-papel transition duration-300 hover:bg-salvia-suave"
               >
                 Guardar / ver QR
